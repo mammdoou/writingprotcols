@@ -1,0 +1,123 @@
+% ======================================================================
+% قالب LaTeX الاحترافي لدعم اللغة العربية (جاهز للتحويل لـ Word)
+% يُنصح بالترجمة (Compilation) باستخدام محرك: XeLaTeX
+% ======================================================================
+
+\documentclass[a4paper,12pt,openany]{book} 
+% يمكن تغيير book إلى article لو الملف مقالات أو أبحاث قصيرة
+
+% ===== إعدادات اللغة العربية والخطوط =====
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic} % maghrib لعرض الأرقام 1, 2, 3
+\setotherlanguage{english}
+
+% تعيين الخط الأساسي (Traditional Arabic متوفر افتراضياً في ويندوز)
+% يمكن تغييره إلى Amiri أو Arial حسب الرغبة
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.2]{Traditional Arabic}
+\newfontfamily\englishfont{Times New Roman}
+
+% ===== إعدادات الصفحة والهوامش =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing % مسافة ونصف بين السطور لراحة العين في القراءة
+
+% ===== حزم الجداول والأشكال =====
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{longtable} % للجداول الطويلة التي تمتد لأكثر من صفحة
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+
+% ===== حزم الألوان والمربعات =====
+\usepackage[dvipsnames]{xcolor}
+\usepackage[breakable, skins]{tcolorbox}
+\usepackage{enumitem} % للتحكم في القوائم وإزالة المسافات الزائدة
+
+% -- تعريف ألوان مخصصة --
+\definecolor{primary}{RGB}{0, 102, 153}
+\definecolor{bglight}{RGB}{248, 248, 248}
+
+% -- مربعات الحوار (مثال على البيئات المخصصة) --
+\newcommand{\speak}[1]{\par\noindent\textbf{#1:}~}
+\newenvironment{dialogue}%
+  {\begin{tcolorbox}[colback=bglight, colframe=black!30, boxrule=0.5pt, left=8pt, right=8pt, breakable]}%
+  {\end{tcolorbox}}
+
+% ===== إعدادات الروابط (الهيدر والفوتر) =====
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ===== الروابط التشعبية والبيانات الوصفية للـ PDF =====
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary,
+    citecolor=primary,
+    pdftitle={قالب المستند العربي}, % يظهر كاسم في خصائص الـ PDF
+    pdfauthor={اسمك أو الجهة},
+}
+
+% ======================================================================
+% بداية المستند
+% ======================================================================
+\begin{document}
+
+% -- صفحة الغلاف --
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+    {\Huge\textbf{العنوان الرئيسي للكتاب أو البحث}}\\[1cm]
+    {\LARGE\textbf{العنوان الفرعي إن وجد}}\\[2cm]
+    {\Large اسم الكاتب أو المترجم}\\[1cm]
+    {\normalsize\LR{العنوان الأصلي بالإنجليزية}}\\[2cm]
+    {\large تاريخ الإصدار - 2026}
+\end{titlepage}
+
+% -- الفهرس --
+\tableofcontents
+\newpage
+
+% -------------------------
+% تخصيص الفصول أو الأقسام
+% -------------------------
+\chapter{عنوان الفصل الأول}
+
+هذا مثال لنص تجريبي باللغة العربية. يدعم هذا القالب التنسيق من اليمين إلى اليسار (RTL) بشكل أصلي واحترافي، حيث يمكن تحويله لاحقاً إلى برنامج Microsoft Word دون فقدان جودة الحروف أو ترتيبها.
+
+\section{مثال على الأرقام والنصوص الإنجليزية}
+عند كتابة أرقام ونريدها أن تظهر بتنسيق سليم داخل النص، نستخدم الأمر \verb|\LR{}|.
+على سبيل المثال، تستغرق هذه العملية عادةً \LR{20--60} دقيقة.
+كما يمكن كتابة كلمات بالإنجليزية داخل النص العربي هكذا: \LR{Cognitive Behavior Therapy}.
+
+\section{مثال على بيئة القوائم}
+\begin{itemize}[nosep] % nosep يزيل المسافة البيضاء الزائدة
+    \item النقطة الأولى في القائمة.
+    \item النقطة الثانية مع شرح مفصل حول الفكرة الأساسية.
+    \item النقطة الثالثة والأخيرة.
+\end{itemize}
+
+\section{مثال على مربع حوار (Dialogue)}
+عند كتابة تفريغ لحوار، يمكن استخدام بيئة الحوار التالية:
+
+\begin{dialogue}
+\speak{أحمد} مرحباً بك، كيف يمكنني الاستفادة من هذا القالب؟
+
+\speak{المعلم} يمكنك استخدامه كبداية لأي كتاب أو بحث أكاديمي، مع إضافة نصوصك مباشرة.
+\end{dialogue}
+
+% -------------------------
+% ملاحظات وتنبيهات
+% -------------------------
+\bigskip\noindent\rule{\textwidth}{1pt}
+
+\noindent\textbf{تنبيه هام:}
+إذا أردت إنشاء مربع بسيط أو فاصل للفصل بين التنبيهات والنص الأساسي، استخدم الخطوط المستقيمة (Rules) مع إنهاء الفقرات السابقة بشكل صحيح لمنع تداخل النص مع الخط. 
+\par\noindent\rule{\textwidth}{1pt}\bigskip
+
+\end{document}

@@ -1,0 +1,1 @@
+"Generate a LaTeX document using LuaLaTeX and Babel with bidi=basic. You MUST include \DocumentMetadata{testphase={phase-III,tagpdf}, pdfstandard=A-2u, lang=ar} at the very beginning. Use the Amiri font with Renderer=Harfbuzz. Ensure all Arabic text is stored in Logical Order for perfect Word conversion and Copy/Paste stability."
